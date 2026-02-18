@@ -23,8 +23,7 @@ export default function ThemeZone({
 
     useEffect(() => {
         if (isInView) {
-            document.body.classList.remove("theme-white", "theme-linen", "theme-charcoal");
-            document.body.classList.add(`theme-${theme}`);
+            document.body.setAttribute("data-theme", theme);
         }
     }, [isInView, theme]);
 

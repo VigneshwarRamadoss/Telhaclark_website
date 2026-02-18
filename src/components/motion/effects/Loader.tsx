@@ -38,7 +38,7 @@ export default function Loader() {
                         transition={{ duration: 0.8, ease: "easeOut" }}
                         className="overflow-hidden"
                     >
-                        <h1 className="text-sm md:text-base uppercase tracking-[0.4em] font-medium">
+                        <h1 className="text-[52px] uppercase tracking-[0.4em] font-medium text-center leading-none">
                             Telha Clarke
                         </h1>
                     </motion.div>

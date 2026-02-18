@@ -3,8 +3,8 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Reveal } from "@/components/motion/Reveal";
-import { TextReveal } from "@/components/motion/TextReveal";
+import { Reveal } from "@/components/motion/primitives/Reveal";
+import { TextReveal } from "@/components/motion/primitives/TextReveal";
 
 const contactSchema = z.object({
     name: z.string().min(2, "Name is required"),

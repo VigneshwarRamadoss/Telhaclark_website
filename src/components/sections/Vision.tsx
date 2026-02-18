@@ -1,9 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { Reveal } from "../motion/Reveal";
-import ShutterReveal from "../motion/ShutterReveal";
-import ImageParallax from "../motion/ImageParallax";
+import { Reveal } from "../motion/primitives/Reveal";
+import MotionImage from "../motion/primitives/MotionImage";
 
 export default function Vision() {
     return (
@@ -11,19 +9,15 @@ export default function Vision() {
             <div className="container mx-auto px-6">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
                     <div className="md:col-span-7 md:pr-12">
-                        <ShutterReveal direction="horizontal">
-                            <div className="relative aspect-[16/10] overflow-hidden grayscale hover:grayscale-0 transition-all duration-1000 ease-architectural border border-white/5" data-cursor="OPEN">
-                                <ImageParallax speed={0.05}>
-                                    <Image
-                                        src="/Images/Whisk_85943d1d6a8554488394269adf0439deeg.webp"
-                                        alt="Our Vision"
-                                        fill
-                                        className="object-cover"
-                                        sizes="(max-width: 768px) 100vw, 60vw"
-                                    />
-                                </ImageParallax>
-                            </div>
-                        </ShutterReveal>
+                        <MotionImage
+                            src="/Images/Whisk_85943d1d6a8554488394269adf0439deeg.webp"
+                            alt="Our Vision"
+                            aspectRatio="aspect-[16/10]"
+                            cursor="OPEN"
+                            shutterDirection="horizontal"
+                            parallaxSpeed={0.05}
+                            sizes="(max-width: 768px) 100vw, 60vw"
+                        />
                     </div>
                     <div className="md:col-span-5 md:pl-12">
                         <Reveal delay={0.2}>

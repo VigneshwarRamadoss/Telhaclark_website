@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import Magnetic from "../motion/Magnetic";
+import Magnetic from "../motion/primitives/Magnetic";
 
 export default function Header() {
     const pathname = usePathname();
@@ -23,7 +23,7 @@ export default function Header() {
         <header
             className={cn(
                 "fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-architectural overflow-hidden",
-                isScrolled ? "py-4 glass border-b border-white/10 text-foreground" : "py-8 bg-transparent text-white"
+                isScrolled ? "py-4 glass text-foreground" : "py-8 bg-transparent text-white"
             )}
         >
             <div className="container mx-auto px-6 flex justify-between items-center">

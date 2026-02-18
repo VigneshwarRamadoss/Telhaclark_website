@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Project } from "@/types";
-import { Reveal } from "../motion/Reveal";
+import { Reveal } from "../motion/primitives/Reveal";
 
 export default function ProjectHero({ project }: { project: Project }) {
     return (

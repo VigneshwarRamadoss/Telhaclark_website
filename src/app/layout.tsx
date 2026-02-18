@@ -3,10 +3,10 @@ import { Outfit, Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import LenisProvider from "@/components/motion/LenisProvider";
-import PageTransition from "@/components/motion/PageTransition";
-import { TransitionProvider } from "@/components/motion/TransitionContext";
-import MotionModules from "@/components/motion/MotionModules";
+import LenisProvider from "@/components/motion/system/LenisProvider";
+import PageTransition from "@/components/motion/transitions/PageTransition";
+import { TransitionProvider } from "@/components/motion/transitions/TransitionContext";
+import MotionModules from "@/components/motion/system/MotionModules";
 
 const sans = Outfit({
   variable: "--font-sans",

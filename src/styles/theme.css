@@ -1,0 +1,41 @@
+@layer base {
+    :root {
+        /* Base Token Defaults (fallback) */
+        --background: #ffffff;
+        --foreground: #000000;
+        --muted: #737373;
+        --border: #e5e5e5;
+        --soft: #ffffff;
+        --grain-opacity: 0.07;
+    }
+
+    /* Theme: White (Default) */
+    [data-theme="white"] {
+        --background: #ffffff;
+        --foreground: #000000;
+        --muted: #737373;
+        --border: #e5e5e5;
+        --soft: #ffffff;
+        --grain-opacity: 0.15;
+    }
+
+    /* Theme: Linen */
+    [data-theme="linen"] {
+        --background: #F2F1ED;
+        --foreground: #000000;
+        --muted: #666666;
+        --border: #dcdcdc;
+        --soft: #EAE8E4;
+        --grain-opacity: 0.18;
+    }
+
+    /* Theme: Charcoal */
+    [data-theme="charcoal"] {
+        --background: #0A0A0A;
+        --foreground: #ffffff;
+        --muted: #a3a3a3;
+        --border: #333333;
+        --soft: #141414;
+        --grain-opacity: 0.1;
+    }
+}

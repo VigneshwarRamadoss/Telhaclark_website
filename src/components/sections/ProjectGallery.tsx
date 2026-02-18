@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Project } from "@/types";
-import { Reveal } from "../motion/Reveal";
+import { Reveal } from "../motion/primitives/Reveal";
 
 export default function ProjectGallery({ project }: { project: Project }) {
     if (!project.gallery || project.gallery.length === 0) return null;

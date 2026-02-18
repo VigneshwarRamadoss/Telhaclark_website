@@ -12,7 +12,7 @@ export default function WorksDisplay({ projects }: { projects: Project[] }) {
 
     return (
         <>
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center sticky top-[88px] bg-[var(--background)] z-40 mb-12 border-b border-border py-8">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center sticky top-[88px] bg-[var(--background)]/90 backdrop-blur-md z-40 mb-12 border-b border-[var(--border)] py-6 gap-4">
                 <Suspense fallback={<div>Loading...</div>}>
                     <FilterBar />
                 </Suspense>

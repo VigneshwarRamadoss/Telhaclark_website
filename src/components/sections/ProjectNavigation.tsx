@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Project } from "@/types";
-import { Reveal } from "../motion/Reveal";
+import { Reveal } from "../motion/primitives/Reveal";
 
 export default function ProjectNavigation({ nextProject }: { nextProject: Project }) {
     if (!nextProject) return null;

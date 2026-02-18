@@ -1,14 +1,14 @@
-import Hero from "@/components/modules/Hero";
-import Vision from "@/components/modules/Vision";
-import FloatingText from "@/components/motion/FloatingText";
-import HorizontalAwards from "@/components/modules/HorizontalAwards";
-import FeaturedWorks from "../components/modules/FeaturedWorks";
-import ThemeZone from "@/components/motion/ThemeZone";
+import Hero from "@/components/sections/Hero";
+import Vision from "@/components/sections/Vision";
+import FloatingText from "@/components/motion/effects/FloatingText";
+import HorizontalAwards from "@/components/sections/HorizontalAwards";
+import FeaturedWorks from "@/components/sections/FeaturedWorks";
+import ThemeZone from "@/components/motion/system/ThemeZone";
 
 export default function Home() {
   return (
-    <main>
-      <ThemeZone theme="white">
+    <>
+      <ThemeZone theme="white" className="bg-black">
         <Hero />
       </ThemeZone>
 
@@ -22,6 +22,6 @@ export default function Home() {
         <FloatingText text="Spaces That Breathe" direction="right" speed={0.3} />
         <Vision />
       </ThemeZone>
-    </main>
+    </>
   );
 }

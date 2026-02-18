@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { Reveal } from "../motion/Reveal";
+import { Reveal } from "../motion/primitives/Reveal";
 
 const AWARDS = [
     { year: "2024", title: "AIA National Architecture Award", category: "Residential — New" },

@@ -1,10 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import { Reveal } from "@/components/motion/Reveal";
-import { TextReveal } from "@/components/motion/TextReveal";
-import ShutterReveal from "@/components/motion/ShutterReveal";
-import ImageParallax from "@/components/motion/ImageParallax";
+import { Reveal } from "@/components/motion/primitives/Reveal";
+import { TextReveal } from "@/components/motion/primitives/TextReveal";
+import MotionImage from "@/components/motion/primitives/MotionImage";
 
 const steps = [
     {
@@ -49,19 +47,16 @@ export default function ProcessPage() {
                         return (
                             <div key={step.number} className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-center">
                                 <div className={`md:col-span-6 ${isEven ? 'md:col-start-1' : 'md:col-start-7 md:order-2'}`}>
-                                    <ShutterReveal direction={isEven ? "horizontal" : "vertical"} delay={0.1}>
-                                        <div className="relative aspect-[4/3] overflow-hidden bg-soft" data-cursor="EXPLORE">
-                                            <ImageParallax speed={0.08}>
-                                                <Image
-                                                    src={step.image}
-                                                    alt={step.title}
-                                                    fill
-                                                    className="object-cover grayscale"
-                                                    sizes="(max-width: 768px) 100vw, 50vw"
-                                                />
-                                            </ImageParallax>
-                                        </div>
-                                    </ShutterReveal>
+                                    <MotionImage
+                                        src={step.image}
+                                        alt={step.title}
+                                        aspectRatio="aspect-[4/3]"
+                                        shutterDirection={isEven ? "horizontal" : "vertical"}
+                                        delay={0.1}
+                                        parallaxSpeed={0.08}
+                                        cursor="EXPLORE"
+                                        sizes="(max-width: 768px) 100vw, 50vw"
+                                    />
                                 </div>
                                 <div className={`md:col-span-5 ${isEven ? 'md:col-start-8' : 'md:col-start-1 md:order-1'}`}>
                                     <Reveal delay={index * 0.1}>

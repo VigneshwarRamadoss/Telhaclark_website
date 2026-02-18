@@ -1,11 +1,17 @@
 @import "tailwindcss";
+@import "../styles/theme.css";
+
+/* Prevent white flash — match Hero bg on initial paint */
+html {
+  background-color: #000000;
+}
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-muted: #737373;
-  --color-border: #e5e5e5;
-  --color-soft: var(--background);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-soft: var(--soft);
 
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-serif), serif;
@@ -17,9 +23,12 @@
   --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #000000;
+
+/* Reset & Lenis Styles */
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 html.lenis {
@@ -43,7 +52,7 @@ html.lenis {
   background-repeat: repeat;
   animation: grain 8s steps(10) infinite;
   visibility: visible;
-  opacity: 0.07;
+  opacity: var(--grain-opacity);
   pointer-events: none;
   z-index: 100;
 }
@@ -137,25 +146,13 @@ body {
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
   @apply leading-relaxed text-sm antialiased transition-colors duration-700 ease-architectural;
 }
 
-.theme-white {
-  --background: #ffffff;
-  --foreground: #000000;
-  --grain-opacity: 0.15;
-}
-
-.theme-linen {
-  --background: #F2F1ED;
-  --foreground: #000000;
-  --grain-opacity: 0.18;
-}
-
-.theme-charcoal {
-  --background: #0A0A0A;
-  --foreground: #ffffff;
-  --grain-opacity: 0.1;
+/* Prevent white gaps between stacked elements */
+main {
+  margin: 0;
 }
 
 .glass {
@@ -164,7 +161,7 @@ body {
   background: rgba(255, 255, 255, 0.005);
 }
 
-.theme-charcoal .glass {
+[data-theme="charcoal"] .glass {
   background: rgba(0, 0, 0, 0.005);
 }
 

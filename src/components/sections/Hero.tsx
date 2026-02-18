@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Reveal } from "../motion/Reveal";
+import { Reveal } from "../motion/primitives/Reveal";
 import HeroStatusBar from "./HeroStatusBar";
-import FluidType from "../motion/FluidType";
 import { useScroll, useTransform, motion } from "framer-motion";
 import { useRef } from "react";
 
@@ -38,10 +37,6 @@ export default function Hero() {
 
             {/* Content */}
             <div className="relative z-10 w-full container mx-auto text-white">
-                <h1 className="text-[12vw] leading-[0.8] font-light tracking-tighter uppercase font-serif flex flex-col mb-12">
-                    <FluidType>Telha</FluidType>
-                    <FluidType delay={0.2} className="italic">Clarke</FluidType>
-                </h1>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-end border-t border-white/20 pt-8">
                     <Reveal delay={0.6}>
                         <p className="max-w-sm text-sm md:text-base font-light text-white/80 leading-relaxed uppercase tracking-widest">

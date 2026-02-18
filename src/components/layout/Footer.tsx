@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Reveal } from "../motion/Reveal";
+import { Reveal } from "../motion/primitives/Reveal";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();

@@ -1,7 +1,7 @@
 import { getProjects } from "@/lib/projects";
-import WorksDisplay from "@/components/modules/WorksDisplay";
-import { TextReveal } from "@/components/motion/TextReveal";
-import FloatingText from "@/components/motion/FloatingText";
+import WorksDisplay from "@/components/sections/WorksDisplay";
+import { TextReveal } from "@/components/motion/primitives/TextReveal";
+import FloatingText from "@/components/motion/effects/FloatingText";
 
 export default async function WorksPage({
     searchParams,
@@ -24,16 +24,22 @@ export default async function WorksPage({
     }
 
     return (
-        <div className="pt-32 pb-20">
-            <div className="container mx-auto px-6">
+        <div className="pt-40 pb-24">
+            <div className="container mx-auto px-6 mb-8">
                 <TextReveal
                     className="text-[12vw] leading-[0.85] font-light tracking-tighter uppercase mb-4 font-serif"
                 >
                     Works
                 </TextReveal>
+                <div className="flex items-center gap-3 mt-4">
+                    <span className="text-[10px] uppercase tracking-[0.25em] font-mono text-muted tabular-nums">
+                        {filteredProjects.length} {filteredProjects.length === 1 ? "Project" : "Projects"}
+                    </span>
+                    <div className="flex-1 h-[1px] bg-[var(--border)]" />
+                </div>
             </div>
             <FloatingText text="Architecture · Interior · Landscape" direction="right" speed={0.2} />
-            <div className="container mx-auto px-6 mt-16">
+            <div className="container mx-auto px-6 mt-12">
                 <WorksDisplay projects={filteredProjects} />
             </div>
         </div>

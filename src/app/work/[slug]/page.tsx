@@ -1,7 +1,7 @@
 import { getProjectBySlug, getProjects } from "@/lib/projects";
-import ProjectHero from "@/components/modules/ProjectHero";
-import ProjectGallery from "@/components/modules/ProjectGallery";
-import ProjectNavigation from "@/components/modules/ProjectNavigation";
+import ProjectHero from "@/components/sections/ProjectHero";
+import ProjectGallery from "@/components/sections/ProjectGallery";
+import ProjectNavigation from "@/components/sections/ProjectNavigation";
 import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {

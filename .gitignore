@@ -19,16 +19,24 @@
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
 *.pem
 
-# debug
+# debug / logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
+
+# build & lint reports
+build_output*.txt
+lint_output*.txt
+lint-report*.txt
+npm_config*.txt
 
 # env files (can opt-in for committing if needed)
 .env*

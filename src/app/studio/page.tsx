@@ -1,10 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import { Reveal } from "@/components/motion/Reveal";
-import { TextReveal } from "@/components/motion/TextReveal";
-import ShutterReveal from "@/components/motion/ShutterReveal";
-import ImageParallax from "@/components/motion/ImageParallax";
+import { Reveal } from "@/components/motion/primitives/Reveal";
+import { TextReveal } from "@/components/motion/primitives/TextReveal";
+import MotionImage from "@/components/motion/primitives/MotionImage";
 
 const TEAM = [
     { name: "Eleanor Telha", role: "Founding Director", image: "/Images/Whisk_d84fe260163656e87104d59696fe04b3eg.webp" },
@@ -34,18 +32,15 @@ export default function StudioPage() {
                 </TextReveal>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden">
-                        <ShutterReveal direction="horizontal">
-                            <ImageParallax speed={0.08}>
-                                <Image
-                                    src="/Images/Whisk_85943d1d6a8554488394269adf0439deeg.webp"
-                                    alt="Studio Atmosphere"
-                                    fill
-                                    className="object-cover grayscale"
-                                    sizes="(max-width: 768px) 100vw, 50vw"
-                                />
-                            </ImageParallax>
-                        </ShutterReveal>
+                    <div className="w-full">
+                        <MotionImage
+                            src="/Images/Whisk_85943d1d6a8554488394269adf0439deeg.webp"
+                            alt="Studio Atmosphere"
+                            aspectRatio="aspect-[4/3]"
+                            shutterDirection="horizontal"
+                            parallaxSpeed={0.08}
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                        />
                     </div>
                     <div className="flex flex-col justify-end space-y-8">
                         <Reveal delay={0.2}>
@@ -76,58 +71,75 @@ export default function StudioPage() {
                 </div>
                 <div className="grid grid-cols-12 gap-4 md:gap-6">
                     <div className="col-span-12 md:col-span-7">
-                        <ShutterReveal direction="horizontal">
-                            <div className="relative aspect-[16/10] overflow-hidden bg-soft" data-cursor="EXPLORE">
-                                <ImageParallax speed={0.06}>
-                                    <Image src={GALLERY[0]} alt="Studio 1" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-1000" sizes="58vw" />
-                                </ImageParallax>
-                            </div>
-                        </ShutterReveal>
+                        <MotionImage
+                            src={GALLERY[0]}
+                            alt="Studio 1"
+                            aspectRatio="aspect-[16/10]"
+                            shutterDirection="horizontal"
+                            parallaxSpeed={0.06}
+                            cursor="EXPLORE"
+                            sizes="58vw"
+                        />
                     </div>
                     <div className="col-span-12 md:col-span-5 md:mt-16">
-                        <ShutterReveal direction="vertical" delay={0.1}>
-                            <div className="relative aspect-[3/4] overflow-hidden bg-soft" data-cursor="EXPLORE">
-                                <ImageParallax speed={0.1}>
-                                    <Image src={GALLERY[1]} alt="Studio 2" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-1000" sizes="42vw" />
-                                </ImageParallax>
-                            </div>
-                        </ShutterReveal>
+                        <MotionImage
+                            src={GALLERY[1]}
+                            alt="Studio 2"
+                            aspectRatio="aspect-[3/4]"
+                            shutterDirection="vertical"
+                            delay={0.1}
+                            parallaxSpeed={0.1}
+                            cursor="EXPLORE"
+                            sizes="42vw"
+                        />
                     </div>
                     <div className="col-span-6 md:col-span-4 md:col-start-2">
-                        <ShutterReveal direction="center" delay={0.1}>
-                            <div className="relative aspect-square overflow-hidden bg-soft" data-cursor="EXPLORE">
-                                <ImageParallax speed={0.08}>
-                                    <Image src={GALLERY[2]} alt="Studio 3" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-1000" sizes="33vw" />
-                                </ImageParallax>
-                            </div>
-                        </ShutterReveal>
+                        <MotionImage
+                            src={GALLERY[2]}
+                            alt="Studio 3"
+                            aspectRatio="aspect-square"
+                            shutterDirection="center"
+                            delay={0.1}
+                            parallaxSpeed={0.08}
+                            cursor="EXPLORE"
+                            sizes="33vw"
+                        />
                     </div>
                     <div className="col-span-6 md:col-span-6 md:col-start-7 md:-mt-12">
-                        <ShutterReveal direction="horizontal" delay={0.15}>
-                            <div className="relative aspect-[16/9] overflow-hidden bg-soft" data-cursor="EXPLORE">
-                                <ImageParallax speed={0.05}>
-                                    <Image src={GALLERY[3]} alt="Studio 4" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-1000" sizes="50vw" />
-                                </ImageParallax>
-                            </div>
-                        </ShutterReveal>
+                        <MotionImage
+                            src={GALLERY[3]}
+                            alt="Studio 4"
+                            aspectRatio="aspect-[16/9]"
+                            shutterDirection="horizontal"
+                            delay={0.15}
+                            parallaxSpeed={0.05}
+                            cursor="EXPLORE"
+                            sizes="50vw"
+                        />
                     </div>
                     <div className="col-span-12 md:col-span-8 md:col-start-3">
-                        <ShutterReveal direction="center" delay={0.1}>
-                            <div className="relative aspect-[21/9] overflow-hidden bg-soft" data-cursor="EXPLORE">
-                                <ImageParallax speed={0.04}>
-                                    <Image src={GALLERY[4]} alt="Studio 5" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-1000" sizes="66vw" />
-                                </ImageParallax>
-                            </div>
-                        </ShutterReveal>
+                        <MotionImage
+                            src={GALLERY[4]}
+                            alt="Studio 5"
+                            aspectRatio="aspect-[21/9]"
+                            shutterDirection="center"
+                            delay={0.1}
+                            parallaxSpeed={0.04}
+                            cursor="EXPLORE"
+                            sizes="66vw"
+                        />
                     </div>
                     <div className="col-span-12 md:col-span-5">
-                        <ShutterReveal direction="vertical" delay={0.05}>
-                            <div className="relative aspect-[4/5] overflow-hidden bg-soft" data-cursor="EXPLORE">
-                                <ImageParallax speed={0.09}>
-                                    <Image src={GALLERY[5]} alt="Studio 6" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-1000" sizes="42vw" />
-                                </ImageParallax>
-                            </div>
-                        </ShutterReveal>
+                        <MotionImage
+                            src={GALLERY[5]}
+                            alt="Studio 6"
+                            aspectRatio="aspect-[4/5]"
+                            shutterDirection="vertical"
+                            delay={0.05}
+                            parallaxSpeed={0.09}
+                            cursor="EXPLORE"
+                            sizes="42vw"
+                        />
                     </div>
                 </div>
             </section>
@@ -142,19 +154,16 @@ export default function StudioPage() {
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-x-8 gap-y-16">
                         {TEAM.map((member, index) => (
                             <div key={index} className="group">
-                                <ShutterReveal direction={index % 2 === 0 ? "vertical" : "horizontal"} delay={index * 0.1}>
-                                    <div className="relative aspect-[3/4] mb-4 overflow-hidden bg-soft">
-                                        <ImageParallax speed={0.06}>
-                                            <Image
-                                                src={member.image}
-                                                alt={member.name}
-                                                fill
-                                                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-architectural"
-                                                sizes="(max-width: 768px) 100vw, 25vw"
-                                            />
-                                        </ImageParallax>
-                                    </div>
-                                </ShutterReveal>
+                                <MotionImage
+                                    src={member.image}
+                                    alt={member.name}
+                                    aspectRatio="aspect-[3/4]"
+                                    shutterDirection={index % 2 === 0 ? "vertical" : "horizontal"}
+                                    delay={index * 0.1}
+                                    parallaxSpeed={0.06}
+                                    sizes="(max-width: 768px) 100vw, 25vw"
+                                    className="mb-4"
+                                />
                                 <Reveal delay={0.1 + index * 0.05}>
                                     <h4 className="text-sm font-medium">{member.name}</h4>
                                     <span className="text-xs text-muted">{member.role}</span>
