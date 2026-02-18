@@ -1,0 +1,18 @@
+{
+    "slug": "minimal-commercial",
+    "title": "Minimal Commercial",
+    "location": "Sydney, Australia",
+    "typology": "Commercial",
+    "year": "2022",
+    "status": "Completed",
+    "description": "A modern commercial space designed with a focus on functionality and architectural clarity.",
+    "coverPath": "/Images/Whisk_1a6f66e87d05f078bfe47b9b018b8818eg.webp",
+    "heroPath": "/Images/Whisk_2d48e513fe23810a2624f703d4ca2e48eg.webp",
+    "gallery": [
+        "/Images/Whisk_2d7dfd1588b925d825c4dccb2a7f31fbeg.webp",
+        "/Images/Whisk_2fd570c818fb61bb929411a9e95a75b5eg.webp",
+        "/Images/Whisk_3046094a2b239f08375478f6531f4fc9dr.webp",
+        "/Images/Whisk_651b27cc971c0bcb6a04e304acc29b0adr.webp",
+        "/Images/Whisk_7fd211fa53f44c0869c4331bd9ac8f3ddr.webp"
+    ]
+}

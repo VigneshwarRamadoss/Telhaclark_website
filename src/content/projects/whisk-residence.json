@@ -1,0 +1,18 @@
+{
+  "slug": "whisk-residence",
+  "title": "Whisk Residence",
+  "location": "Melbourne, Australia",
+  "typology": "Residential",
+  "year": "2023",
+  "status": "Completed",
+  "description": "A refined residential project focusing on minimal aesthetics and natural light, inspired by modern architectural principles.",
+  "coverPath": "/Images/Whisk_0637b36ed9b4ee796644a55a473fa074eg.webp",
+  "heroPath": "/Images/Whisk_07addfe2ab94d8897364eba73ba4ac04eg.webp",
+  "gallery": [
+    "/Images/Whisk_14c6d3bfa56ac88bfa2445a99ae0c6b0eg.webp",
+    "/Images/Whisk_176aec62720119fbec5433bfc2a4b60deg.webp",
+    "/Images/Whisk_199320ef4ac00a3a8b640ef26f81e707eg.webp",
+    "/Images/Whisk_5f0ef9773fcdb2d9c634a84aa94aa235dr.webp",
+    "/Images/Whisk_6470ee427ecdedfabd64e1e673ae549edr.webp"
+  ]
+}

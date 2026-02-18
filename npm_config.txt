@@ -1,0 +1,15 @@
+; "builtin" config from C:\Program Files\nodejs\node_modules\npm\npmrc
+
+prefix = "C:\\Users\\vigne\\AppData\\Roaming\\npm"
+
+; "user" config from C:\Users\vigne\.npmrc
+
+registry = "https://registry.npmjs.org/"
+
+; node bin location = C:\Program Files\nodejs\node.exe
+; node version = v22.17.0
+; npm local prefix = P:\telhaclark
+; npm version = 10.9.2
+; cwd = P:\telhaclark
+; HOME = C:\Users\vigne
+; Run `npm config ls -l` to show all defaults.

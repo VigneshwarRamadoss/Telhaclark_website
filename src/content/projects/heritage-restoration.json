@@ -1,0 +1,19 @@
+{
+    "slug": "heritage-restoration",
+    "title": "Heritage Restoration",
+    "location": "Hobart, Australia",
+    "typology": "Residential",
+    "year": "2022",
+    "status": "Completed",
+    "description": "A meticulous restoration of a 19th-century sandstone homestead, weaving contemporary insertions into the fabric of heritage architecture.",
+    "coverPath": "/Images/Whisk_dc622a4bb460d1c937d42efbb432c84ddr.webp",
+    "heroPath": "/Images/Whisk_e3320cabddc11faa3004f51633678af9eg.webp",
+    "gallery": [
+        "/Images/Whisk_e4f9c9ff3085bfb9c3b41fe8444cea95dr.webp",
+        "/Images/Whisk_e97d7cd268b6a81a466470c2d597150beg.webp",
+        "/Images/Whisk_85943d1d6a8554488394269adf0439deeg.webp",
+        "/Images/Whisk_f2cee7daa6b2dff2aa921dbfbb9e1972dr.webp",
+        "/Images/Whisk_f4c7eec42e37e994e04a8f8e27e4e1a5eg.webp",
+        "/Images/Whisk_f8b0f5f5f52618b04f4df1504e3aab9feg.webp"
+    ]
+}

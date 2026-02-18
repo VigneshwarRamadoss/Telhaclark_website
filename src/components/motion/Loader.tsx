@@ -1,0 +1,49 @@
+"use client";
+
+import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+
+export default function Loader() {
+    const [complete, setComplete] = useState(false);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setComplete(true);
+        }, 2000);
+
+        return () => clearTimeout(timer);
+    }, []);
+
+    // Prevent scrolling while loading
+    useEffect(() => {
+        if (!complete) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "";
+        }
+    }, [complete]);
+
+    return (
+        <AnimatePresence>
+            {!complete && (
+                <motion.div
+                    className="fixed inset-0 z-[999] flex items-center justify-center bg-background text-foreground"
+                    initial={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                >
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        className="overflow-hidden"
+                    >
+                        <h1 className="text-sm md:text-base uppercase tracking-[0.4em] font-medium">
+                            Telha Clarke
+                        </h1>
+                    </motion.div>
+                </motion.div>
+            )}
+        </AnimatePresence>
+    );
+}

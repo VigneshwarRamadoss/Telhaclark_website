@@ -1,0 +1,18 @@
+{
+    "slug": "urban-interior",
+    "title": "Urban Interior",
+    "location": "Melbourne, Australia",
+    "typology": "Interior",
+    "year": "2024",
+    "status": "In Progress",
+    "description": "An ongoing interior design project that redefines urban living through sophisticated material palettes and spatial efficiency.",
+    "coverPath": "/Images/Whisk_5259cebb815a7d9ab144c273c9680642eg.webp",
+    "heroPath": "/Images/Whisk_5404f9f9fd94e798139439a25254f990eg.webp",
+    "gallery": [
+        "/Images/Whisk_54f6a7e003323b69dab4ed499df5915eeg.webp",
+        "/Images/Whisk_5b0b10c5268780e8b1f4b3d95eaffb9beg.webp",
+        "/Images/Whisk_5b6cbf9f161f9cc8875435958c1d8c11eg.webp",
+        "/Images/Whisk_551a3cc955fbbe09380481b22e814e92dr.webp",
+        "/Images/Whisk_8a2758d36beae7390d94a0ebda55d778dr.webp"
+    ]
+}

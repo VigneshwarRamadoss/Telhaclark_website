@@ -1,0 +1,19 @@
+{
+    "slug": "garden-pavilion",
+    "title": "Garden Pavilion",
+    "location": "Adelaide, Australia",
+    "typology": "Landscape",
+    "year": "2023",
+    "status": "Completed",
+    "description": "A sculptural landscape pavilion that dissolves the boundary between interior and garden, framing curated views of native flora.",
+    "coverPath": "/Images/Whisk_999eb19c03e0d4abd614483781228feaeg.webp",
+    "heroPath": "/Images/Whisk_9e146f6e0c751d4832341743d0ee98d0dr.webp",
+    "gallery": [
+        "/Images/Whisk_a12d478cb861dbfbd6f4ea6c47535ab7eg.webp",
+        "/Images/Whisk_a2b66626ae65c8cb88d4aebb36d2eed4dr.webp",
+        "/Images/Whisk_a3af648942a801ebd0f44c0fdbfe9311eg.webp",
+        "/Images/Whisk_aa49e53ae5b7d068ba249d681019039ceg.webp",
+        "/Images/Whisk_b560988b9d9d2f0a7b241e2c4aae1401eg.webp",
+        "/Images/Whisk_b68a26c9cb80eb79a3842a10d32db254eg.webp"
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "slug": "coastal-retreat",
+    "title": "Coastal Retreat",
+    "location": "Byron Bay, Australia",
+    "typology": "Hospitality",
+    "year": "2024",
+    "status": "Completed",
+    "description": "A boutique hospitality project nestled on the coastline, where raw timber and weathered stone meet the vast Pacific horizon.",
+    "coverPath": "/Images/Whisk_653853eeba9a0dc91324bc438f86ca1eeg.webp",
+    "heroPath": "/Images/Whisk_6f0e096e6c62c4eafdc47653534b310ceg.webp",
+    "gallery": [
+        "/Images/Whisk_70562dc7a5f0b64ab9f49260189eae30eg.webp",
+        "/Images/Whisk_817f9b546370ed29b864e3309595a8daeg.webp",
+        "/Images/Whisk_8cc89218964886f88954f4cc5596aba7eg.webp",
+        "/Images/Whisk_8d3027c8995dd0a8ece4e10d687cb06aeg.webp",
+        "/Images/Whisk_968b51efb83216cbff24917d9a80f2bcdr.webp",
+        "/Images/Whisk_96969d625160896b821486156ae12f60dr.webp"
+    ]
+}
