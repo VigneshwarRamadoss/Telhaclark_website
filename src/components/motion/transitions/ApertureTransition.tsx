@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useTransitionContext } from "./TransitionContext";
+import { useTransitionContext } from "@/components/motion/transitions/TransitionContext";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import Image from "next/image";

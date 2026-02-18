@@ -4,7 +4,7 @@ import { Project } from "@/types";
 import { useScroll } from "framer-motion";
 import { useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { useTransitionContext } from "../motion/transitions/TransitionContext";
+import { useTransitionContext } from "@/components/motion/transitions/TransitionContext";
 import ProjectCard from "./ProjectCard";
 
 export default function WorksGrid({ projects }: { projects: Project[] }) {
