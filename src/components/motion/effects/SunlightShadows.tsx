@@ -109,9 +109,9 @@ export default function SunlightShadows() {
                         backgroundPosition: ["0px 0px", "20px 20px"],
                     }}
                     transition={{
-                        duration: 120,
+                        duration: 120, // @guardrail-exception: Ambient loop
                         repeat: Infinity,
-                        ease: "linear",
+                        ease: "linear", // @guardrail-exception: Constant velocity
                     }}
                 />
             )}

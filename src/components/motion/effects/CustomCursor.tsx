@@ -9,7 +9,7 @@ export default function CustomCursor() {
     const [cursorText, setCursorText] = useState("");
     const [isHovering, setIsHovering] = useState(false);
 
-    const springConfig = { damping: 30, stiffness: 200, mass: 0.5 };
+    const springConfig = { damping: 40, stiffness: 300, mass: 0.8 };
     const cursorX = useSpring(mouseX, springConfig);
     const cursorY = useSpring(mouseY, springConfig);
 
@@ -60,11 +60,12 @@ export default function CustomCursor() {
                     translateY: "-50%",
                 }}
                 animate={{
-                    width: isHovering ? (cursorText ? 64 : 48) : 12,
-                    height: isHovering ? (cursorText ? 64 : 48) : 12,
-                    backgroundColor: isHovering ? "rgba(255, 255, 255, 1)" : "rgba(255, 255, 255, 0)",
+                    width: isHovering ? (cursorText ? 80 : 24) : 8,
+                    height: isHovering ? (cursorText ? 80 : 24) : 8,
+                    backgroundColor: isHovering ? "var(--foreground)" : "transparent",
+                    borderWidth: isHovering ? 0 : 1,
                 }}
-                transition={{ type: "spring", damping: 30, stiffness: 150 }}
+                transition={{ type: "spring", damping: 30, stiffness: 200 }}
             >
                 <AnimatePresence>
                     {cursorText && (
@@ -73,7 +74,8 @@ export default function CustomCursor() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="text-[8px] uppercase tracking-[0.3em] font-medium text-black"
+                            className="text-[8px] uppercase tracking-[0.3em] font-medium"
+                            style={{ color: "var(--background)" }}
                         >
                             {cursorText}
                         </motion.span>

@@ -1,45 +1,58 @@
 "use client";
 
+import Link from "next/link";
 import { Reveal } from "../motion/primitives/Reveal";
+import TextReveal from "../motion/primitives/TextReveal";
 import MotionImage from "../motion/primitives/MotionImage";
+import Magnetic from "../motion/primitives/Magnetic";
 
 export default function Vision() {
     return (
-        <section className="py-32 bg-transparent overflow-hidden">
+        <section className="py-32 md:py-48 bg-transparent overflow-hidden">
             <div className="container mx-auto px-6">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-                    <div className="md:col-span-7 md:pr-12">
-                        <MotionImage
-                            src="/Images/Whisk_85943d1d6a8554488394269adf0439deeg.webp"
-                            alt="Our Vision"
-                            aspectRatio="aspect-[16/10]"
-                            cursor="OPEN"
-                            shutterDirection="horizontal"
-                            parallaxSpeed={0.05}
-                            sizes="(max-width: 768px) 100vw, 60vw"
-                        />
+                <div className="relative grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+
+                    {/* Layered Image */}
+                    <div className="md:col-span-8 md:col-start-1 relative z-0">
+                        <div className="md:w-[110%] md:-ml-[5%]"> {/* Slight break out of grid */}
+                            <MotionImage
+                                src="/Images/Whisk_85943d1d6a8554488394269adf0439deeg.webp"
+                                alt="Our Vision"
+                                aspectRatio="aspect-[16/9]"
+                                cursor="OPEN"
+                                shutterDirection="horizontal"
+                                parallaxSpeed={0.05}
+                                sizes="(max-width: 768px) 100vw, 80vw"
+                            />
+                        </div>
                     </div>
-                    <div className="md:col-span-5 md:pl-12">
-                        <Reveal delay={0.2}>
-                            <h2 className="text-sm uppercase tracking-[0.3em] font-medium text-muted mb-8">
-                                Our Vision
-                            </h2>
-                        </Reveal>
-                        <Reveal delay={0.4}>
-                            <p className="text-3xl md:text-5xl font-light leading-[1.1] tracking-tight font-serif italic">
-                                “We seek to create architecture that transcends its utility to become a vessel for atmosphere and light.”
-                            </p>
-                        </Reveal>
-                        <Reveal delay={0.6}>
-                            <div className="mt-12 h-[1px] w-12 bg-black" />
-                        </Reveal>
-                        <Reveal delay={0.8}>
-                            <div className="mt-12">
-                                <a href="/studio" className="inline-block border-b border-black pb-1 text-sm uppercase tracking-[0.1em] hover:opacity-50 transition-opacity w-fit" data-cursor="READ">
-                                    About the Studio
-                                </a>
+
+                    {/* Overlapping Editorial Text */}
+                    <div className="md:col-span-6 md:col-start-7 md:-ml-32 relative z-10 pointer-events-none mix-blend-difference md:mix-blend-normal" style={{ color: 'var(--foreground)' }}>
+                        <div className="pointer-events-auto"> {/* Restore interactions */}
+                            <div className="mb-12">
+                                <h1 className="type-fluid-h1 font-light leading-[0.9] tracking-tight font-serif italic flex flex-wrap gap-x-3">
+                                    <TextReveal delay={0.4}>Architecture not as a static object,</TextReveal>
+                                    <TextReveal delay={0.6} className="text-[var(--muted)]">but as a vessel for</TextReveal>
+                                    <span className="w-full"></span> {/* Force line break if needed, though flex-wrap handles flow */}
+                                    <TextReveal delay={0.8}>atmosphere,</TextReveal>
+                                    <TextReveal delay={0.9}>light,</TextReveal>
+                                    <TextReveal delay={1.0}>and life.</TextReveal>
+                                </h1>
                             </div>
-                        </Reveal>
+
+                            <Reveal delay={0.6}>
+                                <Magnetic>
+                                    <Link
+                                        href="/studio"
+                                        className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] border-b border-current pb-2 hover:opacity-50 transition-opacity"
+                                        data-cursor="READ"
+                                    >
+                                        About the Studio
+                                    </Link>
+                                </Magnetic>
+                            </Reveal>
+                        </div>
                     </div>
                 </div>
             </div>

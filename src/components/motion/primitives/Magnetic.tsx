@@ -2,8 +2,21 @@
 
 import React, { useRef } from "react";
 import { motion, useSpring, useMotionValue } from "framer-motion";
+import { cn } from "@/lib/utils";
 
-export default function Magnetic({ children }: { children: React.ReactNode }) {
+interface MagneticProps {
+    children: React.ReactNode;
+    className?: string;
+    scale?: number;
+    amount?: number;
+}
+
+export default function Magnetic({
+    children,
+    className,
+    scale = 1,
+    amount = 0.2
+}: MagneticProps) {
     const ref = useRef<HTMLDivElement>(null);
 
     // Position motion values
@@ -24,8 +37,8 @@ export default function Magnetic({ children }: { children: React.ReactNode }) {
         const middleY = clientY - (top + height / 2);
 
         // Apply magnetic pull (capped at half width/height)
-        x.set(middleX * 0.2);
-        y.set(middleY * 0.2);
+        x.set(middleX * amount);
+        y.set(middleY * amount);
     };
 
     const handleMouseLeave = () => {
@@ -36,10 +49,11 @@ export default function Magnetic({ children }: { children: React.ReactNode }) {
     return (
         <motion.div
             style={{ x: springX, y: springY }}
+            whileHover={{ scale }}
             ref={ref}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="relative"
+            className={cn("relative", className)}
         >
             {children}
         </motion.div>

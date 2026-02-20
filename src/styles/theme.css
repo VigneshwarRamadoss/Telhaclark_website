@@ -6,7 +6,25 @@
         --muted: #737373;
         --border: #e5e5e5;
         --soft: #ffffff;
-        --grain-opacity: 0.07;
+        --grain-opacity: 0.08;
+        --noise-opacity: 0.02;
+        --blob-1: #f5f5f5;
+        --blob-2: #eaeaea;
+        --blob-3: #f0f0f0;
+        --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+
+        /* Hero Tokens */
+        --hero-fg: #ffffff;
+        --hero-muted: rgba(255, 255, 255, 0.65);
+        --hero-border: rgba(255, 255, 255, 0.15);
+        --hero-overlay: rgba(0, 0, 0, 0.22);
+        --hero-image-brightness: 0.7;
+        --hero-image-saturation: 0.9;
+
+        /* Blueprint Tokens */
+        --blueprint-blue: #003366;
+        --blueprint-grid: rgba(255, 255, 255, 0.15);
+        --blueprint-label: rgba(255, 255, 255, 0.45);
     }
 
     /* Theme: White (Default) */
@@ -17,6 +35,23 @@
         --border: #e5e5e5;
         --soft: #ffffff;
         --grain-opacity: 0.15;
+        --noise-opacity: 0.04;
+        --blob-1: #f0f4f8;
+        --blob-2: #fff0f5;
+        --blob-3: #fdfbf7;
+
+        /* Hero Tokens */
+        --hero-fg: #ffffff;
+        --hero-muted: rgba(255, 255, 255, 0.75);
+        --hero-border: rgba(255, 255, 255, 0.22);
+        --hero-overlay: rgba(0, 0, 0, 0.18);
+        --hero-image-brightness: 0.72;
+        --hero-image-saturation: 0.9;
+
+        /* Blueprint Tokens */
+        --blueprint-blue: #004080;
+        --blueprint-grid: rgba(255, 255, 255, 0.18);
+        --blueprint-label: rgba(255, 255, 255, 0.5);
     }
 
     /* Theme: Linen */
@@ -27,6 +62,23 @@
         --border: #dcdcdc;
         --soft: #EAE8E4;
         --grain-opacity: 0.18;
+        --noise-opacity: 0.05;
+        --blob-1: #e6e4df;
+        --blob-2: #d8d6d1;
+        --blob-3: #efece6;
+
+        /* Hero Tokens */
+        --hero-fg: #ffffff;
+        --hero-muted: rgba(255, 255, 255, 0.78);
+        --hero-border: rgba(255, 255, 255, 0.22);
+        --hero-overlay: rgba(0, 0, 0, 0.2);
+        --hero-image-brightness: 0.74;
+        --hero-image-saturation: 0.92;
+
+        /* Blueprint Tokens */
+        --blueprint-blue: #003366;
+        --blueprint-grid: rgba(255, 255, 255, 0.12);
+        --blueprint-label: rgba(255, 255, 255, 0.4);
     }
 
     /* Theme: Charcoal */
@@ -37,5 +89,22 @@
         --border: #333333;
         --soft: #141414;
         --grain-opacity: 0.1;
+        --noise-opacity: 0.03;
+        --blob-1: #1a1a1a;
+        --blob-2: #0f172a;
+        --blob-3: #2a2a2a;
+
+        /* Hero Tokens */
+        --hero-fg: #ffffff;
+        --hero-muted: rgba(255, 255, 255, 0.72);
+        --hero-border: rgba(255, 255, 255, 0.18);
+        --hero-overlay: rgba(0, 0, 0, 0.28);
+        --hero-image-brightness: 0.7;
+        --hero-image-saturation: 0.88;
+
+        /* Blueprint Tokens */
+        --blueprint-blue: #002244;
+        --blueprint-grid: rgba(255, 255, 255, 0.1);
+        --blueprint-label: rgba(255, 255, 255, 0.35);
     }
 }

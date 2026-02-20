@@ -1,0 +1,2 @@
+Γ£à No hardcoded color literals found in TSX/TS files.
+Γ£à No magic motion numbers found in TSX/TS files.

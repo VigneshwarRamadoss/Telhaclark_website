@@ -1,37 +1,49 @@
 import Link from "next/link";
 import { Reveal } from "../motion/primitives/Reveal";
+import Magnetic from "../motion/primitives/Magnetic";
+import { MotionTokens } from "../motion/system/MotionTokens";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-foreground text-background pt-32 pb-12 overflow-hidden">
-            <div className="container mx-auto px-6">
+        <footer className="relative bg-foreground text-background pt-32 pb-12 overflow-hidden">
+            {/* Visual Depth Overlay */}
+            <div
+                className="absolute inset-0 z-0 pointer-events-none opacity-[0.03]"
+                style={{ background: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }}
+            />
+
+            <div className="container mx-auto px-6 relative z-10">
 
                 {/* Mega CTA */}
                 <div className="mb-32">
                     <Reveal>
-                        <h2 className="text-[12vw] leading-[0.9] font-serif font-light tracking-tighter uppercase whitespace-nowrap">
+                        <h2 className="type-fluid-hero font-serif font-light tracking-tighter uppercase whitespace-nowrap opacity-90 mix-blend-difference">
                             Let&apos;S Talk
                         </h2>
                     </Reveal>
                     <div className="mt-12 flex flex-col md:flex-row justify-between items-start md:items-center">
-                        <Reveal delay={0.2}>
-                            <Link
-                                href="/contact"
-                                className="inline-block relative group overflow-hidden"
-                                data-cursor="HOVER"
-                            >
-                                <span className="text-xl md:text-2xl uppercase tracking-[0.1em] border-b border-background/30 pb-1 group-hover:border-background transition-colors duration-500">
-                                    Start a Project
-                                </span>
-                            </Link>
+                        <Reveal delay={MotionTokens.delay.ui}>
+                            <Magnetic>
+                                <Link
+                                    href="/contact"
+                                    className="inline-block relative group overflow-hidden"
+                                    data-cursor="HOVER"
+                                >
+                                    <span className="text-xl md:text-3xl uppercase tracking-[0.15em] border-b border-background/20 pb-2 group-hover:border-background transition-colors duration-500">
+                                        Start a Project
+                                    </span>
+                                </Link>
+                            </Magnetic>
                         </Reveal>
 
-                        <Reveal delay={0.3}>
-                            <a href="mailto:hello@telhaclark.com" className="mt-8 md:mt-0 text-lg md:text-xl font-light hover:opacity-70 transition-opacity block">
-                                hello@telhaclark.com
-                            </a>
+                        <Reveal delay={MotionTokens.delay.ui + 0.1}>
+                            <Magnetic>
+                                <a href="mailto:hello@telhaclark.com" className="mt-8 md:mt-0 text-lg md:text-2xl font-light hover:opacity-70 transition-opacity block font-serif italic">
+                                    hello@telhaclark.com
+                                </a>
+                            </Magnetic>
                         </Reveal>
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Reveal } from "@/components/motion/primitives/Reveal";
-import { TextReveal } from "@/components/motion/primitives/TextReveal";
+import TextReveal from "@/components/motion/primitives/TextReveal";
 import MotionImage from "@/components/motion/primitives/MotionImage";
 
 const steps = [

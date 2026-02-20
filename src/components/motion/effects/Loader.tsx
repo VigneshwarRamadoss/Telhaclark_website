@@ -3,6 +3,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
+import { MotionTokens } from "../system/MotionTokens";
+
 export default function Loader() {
     const [complete, setComplete] = useState(false);
 
@@ -30,12 +32,12 @@ export default function Loader() {
                     className="fixed inset-0 z-[999] flex items-center justify-center bg-background text-foreground"
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                    transition={{ duration: MotionTokens.timing.long, ease: MotionTokens.ease.architectural }}
                 >
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        initial={{ opacity: 0, scale: MotionTokens.scale.zoomOut }}
+                        animate={{ opacity: 1, scale: MotionTokens.scale.base }}
+                        transition={{ duration: MotionTokens.timing.long, ease: MotionTokens.ease.architectural }}
                         className="overflow-hidden"
                     >
                         <h1 className="text-[52px] uppercase tracking-[0.4em] font-medium text-center leading-none">

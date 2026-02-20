@@ -5,6 +5,7 @@ import { motion, useSpring, useMotionValue } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Project } from "@/types";
+import { MotionTokens } from "../motion/system/MotionTokens";
 
 interface ProjectLinkProps {
     project: Project;
@@ -28,7 +29,7 @@ function ProjectLink({ project, index, onHover }: ProjectLinkProps) {
                 className="absolute bottom-0 left-0 h-[1px] bg-[var(--foreground)] origin-left"
                 initial={{ scaleX: 0 }}
                 whileHover={{ scaleX: 1 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: MotionTokens.timing.long, ease: MotionTokens.ease.architectural }}
             />
 
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
@@ -101,8 +102,9 @@ export default function WorksListHover({ projects }: { projects: Project[] }) {
 
             {/* Floating Image reveal */}
             <motion.div
-                className="pointer-events-none fixed top-0 left-0 z-50 w-[28vmax] aspect-[3/4] overflow-hidden rounded-sm border border-white/10 hidden md:block"
+                className="pointer-events-none fixed top-0 left-0 z-50 w-[28vmax] aspect-[3/4] overflow-hidden rounded-sm border hidden md:block"
                 style={{
+                    borderColor: "var(--border)",
                     x: springX,
                     y: springY,
                     translateX: "-50%",
@@ -110,7 +112,10 @@ export default function WorksListHover({ projects }: { projects: Project[] }) {
                     opacity: activeSlug ? 1 : 0,
                     scale: activeSlug ? 1 : 0.85,
                 }}
-                transition={{ opacity: { duration: 0.4 }, scale: { duration: 0.4 } }}
+                transition={{
+                    opacity: { duration: MotionTokens.timing.medium },
+                    scale: { duration: MotionTokens.timing.medium }
+                }}
             >
                 {projects.map((project) => (
                     <motion.div
@@ -120,7 +125,7 @@ export default function WorksListHover({ projects }: { projects: Project[] }) {
                             opacity: activeSlug === project.slug ? 1 : 0,
                             scale: activeSlug === project.slug ? 1.05 : 1
                         }}
-                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: MotionTokens.timing.long, ease: MotionTokens.ease.architectural }}
                     >
                         <Image
                             src={project.coverPath}

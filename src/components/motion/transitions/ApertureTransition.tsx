@@ -6,8 +6,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 
-const APERTURE_DURATION = 0.8;
-const EASE = [0.76, 0, 0.24, 1] as const;
+import { MotionTokens } from "../system/MotionTokens";
+
+const APERTURE_DURATION = MotionTokens.timing.slow;
+const EASE = MotionTokens.ease.architectural;
 
 export default function ApertureTransition() {
     const { isTransitioning, projectImage, imageRect, endTransition } = useTransitionContext();
@@ -93,16 +95,49 @@ export default function ApertureTransition() {
                         transition={{ duration: APERTURE_DURATION * 0.6, ease: EASE }}
                     />
 
+                    {/* Center Iris Overlay (Aperture Effect) */}
+                    <motion.div
+                        className="fixed inset-0 z-[10001] pointer-events-none flex items-center justify-center"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                    >
+                        <motion.div
+                            className="w-[200vmax] h-[200vmax] bg-foreground relative flex items-center justify-center"
+                            style={{
+                                clipPath: "polygon(50% 50%, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%)",
+                            }}
+                            initial={{ clipPath: "circle(0% at 50% 50%)" }}
+                            animate={{ clipPath: "circle(100% at 50% 50%)" }}
+                            exit={{ clipPath: "circle(0% at 50% 50%)" }}
+                            transition={{ duration: APERTURE_DURATION, ease: EASE }}
+                        >
+                            {/* Inner Iris Blades (Visual Texture) */}
+                            <svg className="w-full h-full opacity-10" viewBox="0 0 100 100">
+                                {[...Array(8)].map((_, i) => (
+                                    <line
+                                        key={i}
+                                        x1="50" y1="50"
+                                        x2={50 + 50 * Math.cos((i * Math.PI) / 4)}
+                                        y2={50 + 50 * Math.sin((i * Math.PI) / 4)}
+                                        stroke="var(--background)"
+                                        strokeWidth="0.5"
+                                    />
+                                ))}
+                            </svg>
+                        </motion.div>
+                    </motion.div>
+
                     {/* Status Text */}
                     <motion.div
-                        className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[10000] font-mono text-[10px] tracking-[0.3em] uppercase"
+                        className="fixed bottom-12 left-1/2 -translate-x-1/2 z-[10002] font-mono text-[10px] tracking-[0.4em] uppercase"
                         style={{ color: "var(--background)" }}
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        transition={{ delay: APERTURE_DURATION * 0.5, duration: 0.3 }}
+                        transition={{ delay: APERTURE_DURATION * 0.4, duration: 0.4 }}
                     >
-                        Loading Project
+                        Negotiating Space
                     </motion.div>
                 </>
             )}

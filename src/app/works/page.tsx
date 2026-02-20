@@ -1,6 +1,6 @@
 import { getProjects } from "@/lib/projects";
 import WorksDisplay from "@/components/sections/WorksDisplay";
-import { TextReveal } from "@/components/motion/primitives/TextReveal";
+import TextReveal from "@/components/motion/primitives/TextReveal";
 import FloatingText from "@/components/motion/effects/FloatingText";
 
 export default async function WorksPage({

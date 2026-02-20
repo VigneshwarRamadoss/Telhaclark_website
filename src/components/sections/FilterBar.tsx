@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils";
 const TYPOLOGIES = ["All", "Residential", "Commercial", "Public", "Interior"];
 const LOCATIONS = ["All", "Melbourne", "Sydney", "Brisbane"];
 
+import Magnetic from "../motion/primitives/Magnetic";
+import { MotionTokens } from "../motion/system/MotionTokens";
+
 export default function FilterBar() {
     const router = useRouter();
     const pathname = usePathname();
@@ -38,28 +41,29 @@ export default function FilterBar() {
             {/* Typology Pills */}
             <div className="flex items-center gap-1.5 flex-wrap">
                 {TYPOLOGIES.map((typology) => (
-                    <button
-                        key={typology}
-                        onClick={() => handleFilterChange("typology", typology)}
-                        className={cn(
-                            "relative px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] font-mono rounded-full transition-colors duration-300",
-                            currentTypology === typology
-                                ? "bg-[var(--foreground)] text-[var(--background)]"
-                                : "text-muted hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5"
-                        )}
-                    >
-                        {currentTypology === typology && (
-                            <motion.span
-                                layoutId="typology-pill"
-                                className="absolute inset-0 rounded-full bg-[var(--foreground)]"
-                                style={{ zIndex: -1 }}
-                                transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
-                            />
-                        )}
-                        <span className={cn("relative z-10", currentTypology === typology && "text-[var(--background)]")}>
-                            {typology}
-                        </span>
-                    </button>
+                    <Magnetic key={typology} scale={1.1}>
+                        <button
+                            onClick={() => handleFilterChange("typology", typology)}
+                            className={cn(
+                                "relative px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] font-mono rounded-full transition-colors duration-300",
+                                currentTypology === typology
+                                    ? "bg-[var(--foreground)] text-[var(--background)]"
+                                    : "text-muted hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5"
+                            )}
+                        >
+                            {currentTypology === typology && (
+                                <motion.span
+                                    layoutId="typology-pill"
+                                    className="absolute inset-0 rounded-full bg-[var(--foreground)]"
+                                    style={{ zIndex: -1 }}
+                                    transition={{ type: "spring", bounce: 0.15, duration: MotionTokens.timing.medium }}
+                                />
+                            )}
+                            <span className={cn("relative z-10", currentTypology === typology && "text-[var(--background)]")}>
+                                {typology}
+                            </span>
+                        </button>
+                    </Magnetic>
                 ))}
             </div>
 
@@ -69,28 +73,30 @@ export default function FilterBar() {
             {/* Location Pills */}
             <div className="flex items-center gap-1.5 flex-wrap">
                 {LOCATIONS.map((loc) => (
-                    <button
-                        key={loc}
-                        onClick={() => handleFilterChange("location", loc)}
-                        className={cn(
-                            "relative px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] font-mono rounded-full transition-colors duration-300",
-                            currentLocation === loc
-                                ? "bg-[var(--foreground)] text-[var(--background)]"
-                                : "text-muted hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5"
-                        )}
-                    >
-                        {currentLocation === loc && (
-                            <motion.span
-                                layoutId="location-pill"
-                                className="absolute inset-0 rounded-full bg-[var(--foreground)]"
-                                style={{ zIndex: -1 }}
-                                transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
-                            />
-                        )}
-                        <span className={cn("relative z-10", currentLocation === loc && "text-[var(--background)]")}>
-                            {loc}
-                        </span>
-                    </button>
+                    <Magnetic key={loc} scale={1.1}>
+                        <button
+                            key={loc}
+                            onClick={() => handleFilterChange("location", loc)}
+                            className={cn(
+                                "relative px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] font-mono rounded-full transition-colors duration-300",
+                                currentLocation === loc
+                                    ? "bg-[var(--foreground)] text-[var(--background)]"
+                                    : "text-muted hover:text-[var(--foreground)] hover:bg-[var(--foreground)]/5"
+                            )}
+                        >
+                            {currentLocation === loc && (
+                                <motion.span
+                                    layoutId="location-pill"
+                                    className="absolute inset-0 rounded-full bg-[var(--foreground)]"
+                                    style={{ zIndex: -1 }}
+                                    transition={{ type: "spring", bounce: 0.15, duration: MotionTokens.timing.medium }}
+                                />
+                            )}
+                            <span className={cn("relative z-10", currentLocation === loc && "text-[var(--background)]")}>
+                                {loc}
+                            </span>
+                        </button>
+                    </Magnetic>
                 ))}
             </div>
         </div>

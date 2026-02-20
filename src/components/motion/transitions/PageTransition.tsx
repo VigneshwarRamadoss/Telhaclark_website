@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
 
+import { MotionTokens } from "../system/MotionTokens";
+
 export default function PageTransition({ children }: { children: ReactNode }) {
     const pathname = usePathname();
 
@@ -12,7 +14,11 @@ export default function PageTransition({ children }: { children: ReactNode }) {
             key={pathname}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+                duration: MotionTokens.timing.medium,
+                delay: MotionTokens.delay.ui,
+                ease: MotionTokens.ease.architectural
+            }}
         >
             {children}
         </motion.div>

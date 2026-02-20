@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20.x"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check Repo Hygiene
+        run: npm run check:repo
+
+      - name: Check Theme Tokens (No Hex Colors)
+        run: npm run check:tokens
+
+      - name: Check Architecture (No Wrapper Stacks)
+        run: npm run check:architecture
+
+      - name: Check Layout (Atmosphere Only)
+        run: npm run check:layout
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build

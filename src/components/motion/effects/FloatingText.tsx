@@ -26,9 +26,12 @@ export default function FloatingText({
     const xRange = direction === "left" ? [200, -200] : [-200, 200];
     const x = useTransform(scrollYProgress, [0, 1], xRange.map(v => v * speed));
 
+    // Fade in as it enters, fade out as it leaves
+    const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+
     return (
         <div ref={containerRef} className="relative overflow-hidden pointer-events-none select-none">
-            <motion.div style={{ x }} className="whitespace-nowrap">
+            <motion.div style={{ x, opacity }} className="whitespace-nowrap">
                 <span
                     className={`text-[12vw] md:text-[10vw] font-serif italic font-light uppercase leading-none tracking-tighter text-foreground/15 ${className}`}
                 >

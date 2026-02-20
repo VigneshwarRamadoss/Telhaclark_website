@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 import LenisProvider from "@/components/motion/system/LenisProvider";
 import PageTransition from "@/components/motion/transitions/PageTransition";
 import { TransitionProvider } from "@/components/motion/transitions/TransitionContext";
-import MotionModules from "@/components/motion/MotionModules";
+import Atmosphere from "@/components/motion/system/Atmosphere";
 
 const sans = Outfit({
   variable: "--font-sans",
@@ -42,7 +42,13 @@ export default function RootLayout({
       <body className={`${sans.variable} ${serif.variable} ${mono.variable} font-sans antialiased text-foreground bg-background`}>
         <TransitionProvider>
           <LenisProvider>
-            <MotionModules />
+            <Atmosphere
+              grain={true}
+              cursor={true}
+              blobs={true}
+              loader={true}
+              aperture={true}
+            />
             <Header />
             <PageTransition>
               <main className="min-h-screen">

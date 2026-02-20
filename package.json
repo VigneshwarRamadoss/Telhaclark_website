@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:tokens": "node scripts/check-no-hex.mjs",
+    "check:architecture": "node scripts/check-no-wrapper-stacks.mjs",
+    "check:layout": "node scripts/check-layout-atmosphere-only.mjs",
+    "check:repo": "node scripts/check-repo-clean.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
+import { MotionTokens } from "@/components/motion/system/MotionTokens";
 
 interface RevealProps {
     children: ReactNode;
@@ -9,66 +10,34 @@ interface RevealProps {
     delay?: number;
     duration?: number;
     y?: number;
+    className?: string;
 }
 
 export const Reveal = ({
     children,
     width = "fit-content",
     delay = 0,
-    duration = 0.8,
-    y = 20
+    duration = MotionTokens.timing.long,
+    y = MotionTokens.distance.md,
+    className = "",
 }: RevealProps) => {
     const shouldReduceMotion = useReducedMotion();
 
     return (
-        <div style={{ position: "relative", width, overflow: "hidden" }}>
+        <div className={className} style={{ position: "relative", width, overflow: "hidden" }}>
             <motion.div
                 variants={{
                     hidden: { opacity: 0, y: shouldReduceMotion ? 0 : y },
-                    visible: { opacity: 1, y: 0 },
+                    visible: { opacity: 1, y: 0 }, // @guardrail-exception: Zero state is standard
                 }}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
                 transition={{
                     duration,
-                    delay: 0.1 + delay,
-                    ease: shouldReduceMotion ? "linear" : [0.22, 1, 0.36, 1]
+                    delay: MotionTokens.delay.ui + delay,
+                    ease: shouldReduceMotion ? MotionTokens.ease.linear : MotionTokens.ease.architectural,
                 }}
-            >
-                {children}
-            </motion.div>
-        </div>
-    );
-};
-
-export const ScaleReveal = ({
-    children,
-    delay = 0,
-    duration = 1.2
-}: {
-    children: ReactNode;
-    delay?: number;
-    duration?: number;
-}) => {
-    const shouldReduceMotion = useReducedMotion();
-
-    return (
-        <div className="overflow-hidden w-full h-full">
-            <motion.div
-                variants={{
-                    hidden: { scale: shouldReduceMotion ? 1 : 1.1, opacity: 0 },
-                    visible: { scale: 1, opacity: 1 },
-                }}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{
-                    duration,
-                    delay,
-                    ease: shouldReduceMotion ? "linear" : [0.22, 1, 0.36, 1]
-                }}
-                className="w-full h-full"
             >
                 {children}
             </motion.div>
